@@ -1,0 +1,100 @@
+/**
+ * components/layout/Header.css
+ * ---------------------------------------------------------------------------
+ * 목적: Header 컴포넌트 전용 스타일을 정의합니다.
+ * 기능: 고정 헤더, 로고, 네비게이션 링크, 반응형 레이아웃
+ * ---------------------------------------------------------------------------
+ */
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--color-background-secondary);
+  border-bottom: 1px solid var(--color-border);
+  height: var(--header-height);
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+  padding-top: 0;
+  padding-bottom: 0;
+  gap: calc(var(--spacing-unit) * 2);
+}
+
+.header__logo {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing-unit) * 1.5);
+  text-decoration: none;
+  color: var(--color-text-primary);
+  font-weight: 700;
+  font-size: 1rem;
+  white-space: nowrap;
+}
+
+.header__logo:hover {
+  text-decoration: none;
+}
+
+.header__logo-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, var(--color-accent-primary), var(--color-accent-secondary));
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 1.1rem;
+}
+
+.header__nav {
+  display: flex;
+  gap: calc(var(--spacing-unit) * 1);
+  flex-wrap: wrap;
+}
+
+.header__nav-link {
+  padding: calc(var(--spacing-unit) * 1) calc(var(--spacing-unit) * 2);
+  border-radius: 8px;
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.header__nav-link:hover {
+  background: var(--color-background-accent);
+  color: var(--color-text-primary);
+  text-decoration: none;
+}
+
+.header__nav-link--active {
+  background: var(--color-background-accent);
+  color: var(--color-accent-primary);
+  font-weight: 600;
+}
+
+.header__theme-toggle {
+  flex-shrink: 0;
+  font-size: 0.85rem;
+}
+
+/* 모바일: 네비게이션 줄바꿈 허용 */
+@media (max-width: 640px) {
+  .header__inner {
+    flex-wrap: wrap;
+    height: auto;
+    padding-top: calc(var(--spacing-unit) * 1.5);
+    padding-bottom: calc(var(--spacing-unit) * 1.5);
+  }
+
+  .header__logo-text {
+    font-size: 0.9rem;
+  }
+}

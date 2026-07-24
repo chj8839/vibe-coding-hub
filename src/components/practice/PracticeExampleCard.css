@@ -1,0 +1,53 @@
+/**
+ * components/practice/PracticeExampleCard.css
+ * ---------------------------------------------------------------------------
+ * 목적: PracticeExampleCard 컴포넌트 전용 스타일
+ * ---------------------------------------------------------------------------
+ */
+
+.practice-example-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--spacing-unit) * 2);
+  margin-bottom: calc(var(--spacing-unit) * 2);
+}
+
+.practice-example-card__goal {
+  color: var(--color-text-secondary);
+  font-size: 0.95rem;
+  margin-bottom: calc(var(--spacing-unit) * 2);
+}
+
+.practice-example-card__section {
+  margin-bottom: calc(var(--spacing-unit) * 2);
+}
+
+.practice-example-card__section-label {
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: calc(var(--spacing-unit) * 1);
+}
+
+.practice-example-card__actions {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing-unit) * 2);
+  margin-top: calc(var(--spacing-unit) * 2);
+}
+
+.practice-example-card__copy-success {
+  color: #22c55e;
+  font-weight: 600;
+  font-size: 0.9rem;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

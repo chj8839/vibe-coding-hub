@@ -1,0 +1,168 @@
+/**
+ * styles/pages.css
+ * ---------------------------------------------------------------------------
+ * 목적: 페이지 및 공통 컴포넌트 보조 스타일
+ * ---------------------------------------------------------------------------
+ */
+
+/* ===== 홈 페이지 ===== */
+.home-hero {
+  margin-bottom: calc(var(--spacing-unit) * 6);
+}
+
+.home-section {
+  margin-bottom: calc(var(--spacing-unit) * 6);
+}
+
+/* 장점 카드 이모지 */
+.advantage-card__emoji {
+  font-size: 2rem;
+  display: block;
+  margin-bottom: calc(var(--spacing-unit) * 1);
+}
+
+/* 네비게이션 카드 */
+.navigation-card {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  position: relative;
+}
+
+.navigation-card:hover {
+  text-decoration: none;
+  color: inherit;
+}
+
+.navigation-card__arrow {
+  position: absolute;
+  right: calc(var(--spacing-unit) * 3);
+  bottom: calc(var(--spacing-unit) * 3);
+  font-size: 1.2rem;
+  color: var(--color-accent-primary);
+}
+
+/* ===== 섹션 제목 ===== */
+.section-title {
+  margin-bottom: calc(var(--spacing-unit) * 3);
+}
+
+.section-title__heading {
+  font-size: 1.35rem;
+  font-weight: 600;
+  margin-bottom: calc(var(--spacing-unit) * 1);
+}
+
+.section-title__subtitle {
+  color: var(--color-text-secondary);
+  font-size: 0.95rem;
+}
+
+/* ===== 프롬프트 팁 카드 ===== */
+.prompt-guide-grid {
+  grid-template-columns: 1fr;
+}
+
+.prompt-tip-card__examples {
+  display: grid;
+  gap: calc(var(--spacing-unit) * 2);
+  margin-top: calc(var(--spacing-unit) * 2);
+}
+
+.prompt-tip-card__label {
+  font-weight: 600;
+  font-size: 0.85rem;
+  margin-bottom: calc(var(--spacing-unit) * 1);
+}
+
+.prompt-tip-card__label--good {
+  color: #16a34a;
+}
+
+.prompt-tip-card__label--bad {
+  color: #dc2626;
+}
+
+/* ===== 워크플로 타임라인 ===== */
+.workflow-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing-unit) * 3);
+}
+
+.workflow-step-card {
+  display: flex;
+  gap: calc(var(--spacing-unit) * 3);
+  align-items: flex-start;
+}
+
+.workflow-step-card__number {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--color-accent-primary), var(--color-accent-secondary));
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.workflow-step-card__content {
+  flex: 1;
+}
+
+.workflow-step-card__action {
+  margin-top: calc(var(--spacing-unit) * 2);
+}
+
+.workflow-step-card__action-label {
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: calc(var(--spacing-unit) * 1);
+}
+
+/* ===== 실습 페이지 검색 ===== */
+.practice-search {
+  margin-bottom: calc(var(--spacing-unit) * 4);
+  padding: calc(var(--spacing-unit) * 3);
+  background: var(--color-background-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius);
+}
+
+.practice-search__label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: calc(var(--spacing-unit) * 1);
+}
+
+.practice-search__input {
+  width: 100%;
+  padding: calc(var(--spacing-unit) * 1.5) calc(var(--spacing-unit) * 2);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  font-size: 1rem;
+  background: var(--color-background-primary);
+  color: var(--color-text-primary);
+}
+
+.practice-search__input:focus {
+  outline: 2px solid var(--color-accent-primary);
+  outline-offset: 2px;
+}
+
+.practice-search__help {
+  margin-top: calc(var(--spacing-unit) * 1);
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.practice-search__empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: var(--color-text-secondary);
+  padding: calc(var(--spacing-unit) * 4);
+}
