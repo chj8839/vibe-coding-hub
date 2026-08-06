@@ -35,18 +35,21 @@ const COPY_SUCCESS_DISPLAY_DURATION_MS = 2000
 function convertDifficultyToKoreanLabel(
   difficultyLevel: PracticeExample['difficultyLevel']
 ): string {
+  // beginner: 초보자용 실습 → 화면에 '초급' 표시
   if (difficultyLevel === 'beginner') {
     return '초급'
   }
+  // intermediate: 중급 실습 → 화면에 '중급' 표시
   return '중급'
 }
 
 /**
  * PracticeExampleCard 컴포넌트
- * 실습 페이지에서 각 예제를 렌더링합니다.
+ * @param practiceExample - 부모(PracticePage)에서 전달받은 실습 예제 데이터 객체
  */
 export function PracticeExampleCard({ practiceExample }: PracticeExampleCardProps) {
-  // 프롬프트 복사 성공 여부 상태
+  // isCopySuccessVisible: "복사됨!" 메시지 표시 여부 (true면 2초간 표시)
+  // setIsCopySuccessVisible: 복사 성공 메시지 표시 상태 갱신 함수
   const [isCopySuccessVisible, setIsCopySuccessVisible] = useState<boolean>(false)
 
   /**
@@ -65,13 +68,13 @@ export function PracticeExampleCard({ practiceExample }: PracticeExampleCardProp
         setIsCopySuccessVisible(false)
       }, COPY_SUCCESS_DISPLAY_DURATION_MS)
     } catch (copyError) {
-      // 클립보드 접근 실패 시 (HTTP 환경 등) 콘솔에 한글 오류 출력
+      // copyError: 클립보드 API 접근 실패 시 발생하는 예외 객체
       console.error('프롬프트 복사에 실패했습니다:', copyError)
       alert('복사에 실패했습니다. 브라우저 권한을 확인해 주세요.')
     }
   }
 
-  // 난이도에 따른 CSS 클래스 결정
+  // difficultyBadgeClassName: 난이도에 따라 적용할 CSS 뱃지 클래스 문자열
   const difficultyBadgeClassName =
     practiceExample.difficultyLevel === 'beginner'
       ? 'badge badge--beginner'

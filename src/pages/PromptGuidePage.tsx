@@ -33,6 +33,7 @@ export function PromptGuidePage() {
 
       <div className="card-grid prompt-guide-grid">
         {promptWritingTipList.map((promptTip) => (
+          // promptTip: 프롬프트 작성 원칙 하나 (id, title, goodExample, badExample)
           <PromptTipCard key={promptTip.id} promptTip={promptTip} />
         ))}
       </div>

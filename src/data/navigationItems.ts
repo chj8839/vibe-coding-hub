@@ -14,22 +14,22 @@ import type { NavigationMenuItem } from '../types'
  */
 export const navigationMenuItemList: NavigationMenuItem[] = [
   {
-    path: '/',
-    label: '홈',
-    shortDescription: '바이브 코딩 소개 및 핵심 장점',
+    path: '/',                              // React Router 경로: 홈
+    label: '홈',                            // 헤더/카드에 표시할 메뉴 이름
+    shortDescription: '바이브 코딩 소개 및 핵심 장점',  // 카드 설명 문구
   },
   {
-    path: '/prompt-guide',
+    path: '/prompt-guide',                  // 프롬프트 가이드 페이지 경로
     label: '프롬프트 가이드',
     shortDescription: '효과적인 AI 프롬프트 작성법',
   },
   {
-    path: '/workflow',
+    path: '/workflow',                        // AI 협업 워크플로 페이지 경로
     label: 'AI 협업 워크플로',
     shortDescription: 'Cursor 기반 5단계 개발 과정',
   },
   {
-    path: '/practice',
+    path: '/practice',                        // 실습 예제 페이지 경로
     label: '실습 예제',
     shortDescription: 'Cursor에서 바로 따라 할 실습',
   },

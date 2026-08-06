@@ -26,17 +26,22 @@ const THEME_STORAGE_KEY = 'vibe-coding-hub-theme'
  * 모든 페이지 상단에 고정되어 표시됩니다.
  */
 export function Header() {
-  // 현재 다크 모드 여부를 관리하는 상태 (true = 다크, false = 라이트)
+  // isDarkModeEnabled: 현재 다크 모드 활성화 여부 (true=다크, false=라이트)
+  // setIsDarkModeEnabled: 다크 모드 상태를 변경하는 React 상태 갱신 함수
   const [isDarkModeEnabled, setIsDarkModeEnabled] = useState<boolean>(() => {
-    // 페이지 최초 로드 시 localStorage에서 이전 테마 설정을 읽어옴
+    // savedTheme: 브라우저 localStorage에 저장된 이전 테마 값 ('dark' | 'light' | null)
     const savedTheme = localStorage.getItem(THEME_STORAGE_KEY)
+    // 'dark'로 저장되어 있었으면 true, 그 외에는 false(라이트 모드)
     return savedTheme === 'dark'
   })
 
   /**
-   * 테마가 변경될 때마다 document와 localStorage에 반영
+   * 테마 상태(isDarkModeEnabled)가 바뀔 때마다 DOM과 localStorage에 동기화
+   * - HTML 루트에 data-theme 속성 적용 → CSS 변수가 테마별로 전환됨
+   * - localStorage 저장 → 다음 방문 시에도 선택한 테마 유지
    */
   useEffect(() => {
+    // themeValue: CSS data-theme 속성에 넣을 문자열 ('dark' 또는 'light')
     const themeValue = isDarkModeEnabled ? 'dark' : 'light'
     // HTML 루트 요소에 data-theme 속성 설정 → CSS 변수 전환
     document.documentElement.setAttribute('data-theme', themeValue)
@@ -45,10 +50,20 @@ export function Header() {
   }, [isDarkModeEnabled])
 
   /**
-   * 다크/라이트 모드를 토글(전환)하는 함수
+   * 다크/라이트 모드를 토글(전환)하는 클릭 핸들러
+   * 이전 값(previousValue)의 반대 boolean으로 상태를 갱신합니다.
    */
   function toggleDarkMode(): void {
     setIsDarkModeEnabled((previousValue) => !previousValue)
+  }
+
+  /**
+   * NavLink의 현재 페이지 활성 여부에 따라 CSS 클래스 문자열을 반환
+   * @param isActive - React Router가 판단한 "현재 URL과 일치" 여부
+   * @returns 활성/비활성 네비게이션 링크 클래스명
+   */
+  function getNavigationLinkClassName(isActive: boolean): string {
+    return isActive ? 'header__nav-link header__nav-link--active' : 'header__nav-link'
   }
 
   return (
@@ -63,12 +78,12 @@ export function Header() {
         {/* 주요 페이지 네비게이션 */}
         <nav className="header__nav" aria-label="주요 메뉴">
           {navigationMenuItemList.map((menuItem) => (
+            // menuItem: 네비게이션 한 항목 (path, label, shortDescription)
             <NavLink
               key={menuItem.path}
               to={menuItem.path}
-              className={({ isActive }) =>
-                isActive ? 'header__nav-link header__nav-link--active' : 'header__nav-link'
-              }
+              className={({ isActive }) => getNavigationLinkClassName(isActive)}
+              // end: '/' 홈 경로는 정확히 일치할 때만 활성화 (하위 경로 제외)
               end={menuItem.path === '/'}
             >
               {menuItem.label}

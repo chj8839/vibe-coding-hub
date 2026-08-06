@@ -33,6 +33,7 @@ export function WorkflowPage() {
 
       <div className="workflow-timeline">
         {workflowStepList.map((workflowStep) => (
+          // workflowStep: AI 협업 워크플로 N단계 (stepNumber, title, cursorActionExample)
           <WorkflowStepCard key={workflowStep.stepNumber} workflowStep={workflowStep} />
         ))}
       </div>

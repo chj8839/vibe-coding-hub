@@ -15,14 +15,14 @@ import type { PracticeExample } from '../types'
  */
 export const practiceExampleList: PracticeExample[] = [
   {
-    id: 'hello-component',
+    id: 'hello-component',       // 예제 고유 ID
     title: '첫 React 컴포넌트 만들기',
     learningGoal: '자연어로 UI 컴포넌트를 요청하고, 생성된 코드 구조를 이해합니다.',
-    samplePrompt:
+    samplePrompt:               // Cursor에 복사하여 붙여넣을 프롬프트
       'src/components/common/WelcomeMessage.tsx 파일을 만들어줘. "바이브 코딩에 오신 것을 환영합니다!" 문구를 보여주는 컴포넌트야. 한글 주석을 파일 상단과 return 문 위에 달아줘.',
-    expectedResult:
+    expectedResult:             // AI가 생성할 것으로 기대되는 결과 설명
       '함수형 React 컴포넌트 파일이 생성되고, 한글 주석이 포함된 JSX가 반환됩니다.',
-    difficultyLevel: 'beginner',
+    difficultyLevel: 'beginner', // 난이도: 초급
   },
   {
     id: 'copy-prompt',

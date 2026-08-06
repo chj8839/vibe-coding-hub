@@ -19,7 +19,7 @@ interface PromptTipCardProps {
 
 /**
  * PromptTipCard 컴포넌트
- * 프롬프트 가이드 페이지에서 사용됩니다.
+ * @param promptTip - 프롬프트 작성 팁 데이터 (제목, 설명, 좋은/나쁜 예 포함)
  */
 export function PromptTipCard({ promptTip }: PromptTipCardProps) {
   return (

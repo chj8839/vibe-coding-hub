@@ -19,8 +19,8 @@ import { WorkflowPage } from './pages/WorkflowPage'
 import { PracticePage } from './pages/PracticePage'
 
 /**
- * App 컴포넌트
- * main.tsx에서 ReactDOM.createRoot로 렌더링됩니다.
+ * App 컴포넌트 — 앱 전체 라우팅 트리의 루트
+ * BrowserRouter 하위에 Layout + 4개 페이지 Route를 구성합니다.
  */
 function App() {
   return (
@@ -43,4 +43,5 @@ function App() {
   )
 }
 
+// App 컴포넌트를 다른 파일(main.tsx)에서 import할 수 있도록 기본 내보내기
 export default App

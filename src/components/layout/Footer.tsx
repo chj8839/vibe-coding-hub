@@ -14,7 +14,7 @@ import './Footer.css'
  * 모든 페이지 하단에 표시됩니다.
  */
 export function Footer() {
-  // 현재 연도 (저작권 표시용)
+  // currentYear: 푸터 저작권 표시에 사용할 현재 연도 (예: 2026)
   const currentYear = new Date().getFullYear()
 
   return (

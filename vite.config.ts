@@ -16,15 +16,16 @@ import { defineConfig } from 'vite'
 
 // https://vitejs.dev/config/
 export default defineConfig({
-  // GitHub Pages 서브 경로 배포 시 '/저장소이름/' 형태로 설정
-  // Vercel 등 루트 도메인 배포 시 '/' 사용 (기본값)
+  // base: 정적 자산의 기본 URL 경로 (GitHub Pages 서브 경로 배포 시 '/저장소명/' 설정)
   base: process.env.VITE_BASE_PATH || '/',
 
+  // plugins: Vite 빌드 파이프라인에 적용할 플러그인 목록
   plugins: [
     // .tsx 파일을 브라우저가 이해할 수 있는 JavaScript로 변환
     react(),
   ],
 
+  // server: 로컬 개발 서버(npm run dev) 동작 설정
   server: {
     // 로컬 개발 서버 포트 번호
     port: 5173,
@@ -32,6 +33,7 @@ export default defineConfig({
     open: true,
   },
 
+  // build: 프로덕션 빌드(npm run build) 출력 설정
   build: {
     // 빌드 결과물이 저장될 폴더 이름
     outDir: 'dist',

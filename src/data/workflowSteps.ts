@@ -15,11 +15,11 @@ import type { WorkflowStep } from '../types'
  */
 export const workflowStepList: WorkflowStep[] = [
   {
-    stepNumber: 1,
+    stepNumber: 1,               // 워크플로 1단계: 목표 정의
     title: '목표 정의하기',
     description:
       '만들고 싶은 것의 목적, 사용자, 핵심 기능 3~4개를 먼저 정리합니다. 이 단계가 프롬프트 품질을 결정합니다.',
-    cursorActionExample:
+    cursorActionExample:        // Cursor에 입력할 행동 예시 프롬프트
       'Cursor 채팅: "바이브 코딩 학습 허브를 React+Vite로 만들고 싶어. 핵심 기능은 홈, 프롬프트 가이드, 워크플로, 실습 예제야."',
   },
   {

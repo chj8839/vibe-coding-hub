@@ -14,13 +14,13 @@ import type { PromptWritingTip } from '../types'
  */
 export const promptWritingTipList: PromptWritingTip[] = [
   {
-    id: 'be-specific',
+    id: 'be-specific',           // 팁 고유 ID (React key용)
     title: '구체적으로 요청하기',
     description:
       '모호한 요청은 모호한 결과를 만듭니다. 기술 스택, 파일 위치, 원하는 동작을 명확히 적으세요.',
-    goodExample:
+    goodExample:                // Cursor에 입력할 좋은 프롬프트 예시
       'src/components/Button.tsx에 "저장" 라벨의 파란색 버튼 컴포넌트를 만들어줘. 클릭 시 onSave 콜백을 호출해야 해.',
-    badExample: '버튼 만들어줘.',
+    badExample: '버튼 만들어줘.',  // 피해야 할 모호한 프롬프트 예시
   },
   {
     id: 'provide-context',

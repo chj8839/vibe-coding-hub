@@ -19,7 +19,7 @@ interface WorkflowStepCardProps {
 
 /**
  * WorkflowStepCard 컴포넌트
- * 워크플로 페이지의 타임라인에서 사용됩니다.
+ * @param workflowStep - 워크플로 한 단계 데이터 (번호, 제목, 설명, Cursor 예시)
  */
 export function WorkflowStepCard({ workflowStep }: WorkflowStepCardProps) {
   return (

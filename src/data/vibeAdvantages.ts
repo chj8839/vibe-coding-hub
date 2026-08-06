@@ -15,10 +15,14 @@ import type { VibeCodingAdvantage } from '../types'
  */
 export const vibeCodingAdvantageList: VibeCodingAdvantage[] = [
   {
+    // id: 장점 고유 식별자 (React key 및 데이터 참조용)
     id: 'natural-language',
+    // title: 카드에 표시할 장점 제목
     title: '자연어로 의도 전달',
+    // description: 장점에 대한 상세 설명 본문
     description:
       '복잡한 문법을 외우기 전에, 원하는 기능을 한국어로 설명하면 AI가 코드 초안을 작성합니다. 개발자는 "무엇을 만들지"에 집중할 수 있습니다.',
+    // iconEmoji: 카드 상단에 표시할 이모지 아이콘
     iconEmoji: '💬',
   },
   {

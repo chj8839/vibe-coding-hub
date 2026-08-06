@@ -19,7 +19,7 @@ interface AdvantageCardProps {
 
 /**
  * AdvantageCard 컴포넌트
- * 홈 페이지 "바이브 코딩이란?" 섹션에서 사용됩니다.
+ * @param advantage - 표시할 바이브 코딩 장점 데이터 (제목, 설명, 이모지 포함)
  */
 export function AdvantageCard({ advantage }: AdvantageCardProps) {
   return (

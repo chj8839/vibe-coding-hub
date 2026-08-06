@@ -23,7 +23,9 @@ interface NavigationCardProps {
 
 /**
  * NavigationCard 컴포넌트
- * 홈 페이지의 "학습 메뉴" 그리드에서 사용됩니다.
+ * @param targetPath - 클릭 시 이동할 React Router 경로 (예: '/practice')
+ * @param cardTitle - 카드에 표시할 메뉴 이름
+ * @param cardDescription - 카드에 표시할 짧은 설명 문구
  */
 export function NavigationCard({ targetPath, cardTitle, cardDescription }: NavigationCardProps) {
   return (

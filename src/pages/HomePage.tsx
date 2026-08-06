@@ -25,7 +25,10 @@ import { SectionTitle } from '../components/common/SectionTitle'
  * URL 경로 '/' 에 해당하는 페이지입니다.
  */
 export function HomePage() {
-  // 홈 페이지를 제외한 학습 메뉴 목록 (홈은 현재 페이지이므로 제외)
+  /**
+   * learningMenuItems: 홈('/')을 제외한 학습 메뉴 배열
+   * 홈 페이지에서는 이미 있으므로 네비게이션 카드에 홈은 표시하지 않습니다.
+   */
   const learningMenuItems = navigationMenuItemList.filter(
     (menuItem) => menuItem.path !== '/'
   )
@@ -50,6 +53,7 @@ export function HomePage() {
         />
         <div className="card-grid">
           {vibeCodingAdvantageList.map((advantage) => (
+            // advantage: 바이브 코딩 장점 하나 (id, title, description, iconEmoji)
             <AdvantageCard key={advantage.id} advantage={advantage} />
           ))}
         </div>
@@ -63,6 +67,7 @@ export function HomePage() {
         />
         <div className="card-grid">
           {learningMenuItems.map((menuItem) => (
+            // menuItem: 이동할 학습 페이지 정보 (path, label, shortDescription)
             <NavigationCard
               key={menuItem.path}
               targetPath={menuItem.path}

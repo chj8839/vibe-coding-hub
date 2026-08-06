@@ -7,9 +7,9 @@
  */
 
 .header {
-  position: sticky;
-  top: 0;
-  z-index: 100;
+  position: sticky;   /* 스크롤 시 상단에 고정 */
+  top: 0;             /* 뷰포트 최상단에 붙임 */
+  z-index: 100;       /* 다른 요소 위에 표시 */
   background: var(--color-background-secondary);
   border-bottom: 1px solid var(--color-border);
   height: var(--header-height);
@@ -77,7 +77,7 @@
 .header__nav-link--active {
   background: var(--color-background-accent);
   color: var(--color-accent-primary);
-  font-weight: 600;
+  font-weight: 600;   /* 현재 페이지 메뉴는 굵게 표시 */
 }
 
 .header__theme-toggle {

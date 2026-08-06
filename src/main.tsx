@@ -20,7 +20,7 @@ import './styles/global.css'
 // 페이지별 추가 스타일 (컴포넌트 보조)
 import './styles/pages.css'
 
-// HTML index.html의 <div id="root"> 요소를 가져옴
+// HTML index.html의 <div id="root"> 요소 — React 앱이 마운트될 DOM 컨테이너
 const rootElement = document.getElementById('root')
 
 // root 요소가 없으면 치명적 오류 (index.html 설정 문제)

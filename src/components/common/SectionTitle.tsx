@@ -23,7 +23,9 @@ interface SectionTitleProps {
 
 /**
  * SectionTitle 컴포넌트
- * 페이지 내 각 섹션의 제목 영역을 렌더링합니다.
+ * @param title - 섹션의 메인 제목 (h2에 표시)
+ * @param subtitle - 섹션 부제목/설명 (선택, p 태그에 표시)
+ * @param children - 제목 아래 추가 JSX (선택)
  */
 export function SectionTitle({ title, subtitle, children }: SectionTitleProps) {
   return (
